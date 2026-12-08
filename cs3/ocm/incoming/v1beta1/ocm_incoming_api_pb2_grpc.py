@@ -76,23 +76,27 @@ class OcmIncomingAPIServicer(object):
 
     def CreateOCMIncomingShare(self, request, context):
         """Creates a new OCM share in response to a call from remote to `/ocm/shares`. See:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1shares/post
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1shares/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def UpdateOCMIncomingShare(self, request, context):
-        """Updates an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+        """Updates an OCM share in response to a share-related notification from remote to
+        `/ocm/notifications`, namely SHARE_ACCEPTED, SHARE_DECLINED, SHARE_CHANGE_PERMISSION,
+        REQUEST_RESHARE and REQUEST_SHARE. See:
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
     def DeleteOCMIncomingShare(self, request, context):
-        """Deletes an OCM share in response to a notification from remote to `/ocm/notifications`. See:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+        """Deletes an OCM share in response to a share-related notification from remote to
+        `/ocm/notifications`, namely SHARE_UNSHARED, or a SHARE_DECLINED notification
+        declining a pending, collection-scoped share request. See:
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')

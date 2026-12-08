@@ -107,7 +107,7 @@ class InviteAPIServicer(object):
     def ForwardInvite(self, request, context):
         """Forwards a received invite to the remote sync'n'share system provider. The remote
         system SHALL get an `invite-accepted` call as follows:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1invite-accepted/post
         MUST return CODE_NOT_FOUND if the token does not exist.
         MUST return CODE_INVALID_ARGUMENT if the token expired.
         MUST return CODE_ALREADY_EXISTS if the user already accepted an invite.
@@ -144,6 +144,15 @@ class InviteAPIServicer(object):
 
     def DeleteAcceptedUser(self, request, context):
         """Delete a previously accepted remote user, that is unfriend that user.
+        This MAY be called in response to a user-related notification from remote to
+        `/ocm/notifications`, namely USER_REMOVED or CONTACT_REMOVED. See:
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+        For a local unlink, the authenticated caller is the local user.
+        When notification_type is set, require a trusted notification handler.
+        The handler checks the remote user's server against the verified
+        senderDomain before calling.
+        If handling CONTACT_REMOVED, unlink only this pair. Keep their shares
+        and do not send a notification back.
         MUST return CODE_NOT_FOUND if the user does not exist.
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)

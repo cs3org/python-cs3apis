@@ -13,13 +13,14 @@ _sym_db = _symbol_database.Default()
 
 
 from cs3.identity.user.v1beta1 import resources_pb2 as cs3_dot_identity_dot_user_dot_v1beta1_dot_resources__pb2
+from cs3.ocm.incoming.v1beta1 import ocm_incoming_api_pb2 as cs3_dot_ocm_dot_incoming_dot_v1beta1_dot_ocm__incoming__api__pb2
 from cs3.ocm.invite.v1beta1 import resources_pb2 as cs3_dot_ocm_dot_invite_dot_v1beta1_dot_resources__pb2
 from cs3.ocm.provider.v1beta1 import resources_pb2 as cs3_dot_ocm_dot_provider_dot_v1beta1_dot_resources__pb2
 from cs3.rpc.v1beta1 import status_pb2 as cs3_dot_rpc_dot_v1beta1_dot_status__pb2
 from cs3.types.v1beta1 import types_pb2 as cs3_dot_types_dot_v1beta1_dot_types__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'cs3/ocm/invite/v1beta1/invite_api.proto\x12\x16\x63s3.ocm.invite.v1beta1\x1a)cs3/identity/user/v1beta1/resources.proto\x1a&cs3/ocm/invite/v1beta1/resources.proto\x1a(cs3/ocm/provider/v1beta1/resources.proto\x1a\x1c\x63s3/rpc/v1beta1/status.proto\x1a\x1d\x63s3/types/v1beta1/types.proto\"q\n\x1aGenerateInviteTokenRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12 \n\x0b\x64\x65scription\x18\x02 \x01(\tR\x0b\x64\x65scription\"\xc9\x01\n\x1bGenerateInviteTokenResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x03 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\"\x19\n\x17ListInviteTokensRequest\"\x95\x01\n\x18ListInviteTokensResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12H\n\rinvite_tokens\x18\x02 \x03(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0cinviteTokens\"\xef\x01\n\x14\x46orwardInviteRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x02 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\x12\\\n\x16origin_system_provider\x18\x03 \x01(\x0b\x32&.cs3.ocm.provider.v1beta1.ProviderInfoR\x14originSystemProvider\"\xf0\x01\n\x15\x46orwardInviteResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12:\n\x07user_id\x18\x03 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x06userId\x12\x14\n\x05\x65mail\x18\x04 \x01(\tR\x05\x65mail\x12!\n\x0c\x64isplay_name\x18\x05 \x01(\tR\x0b\x64isplayName\"\xd2\x01\n\x13\x41\x63\x63\x65ptInviteRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x02 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\x12@\n\x0bremote_user\x18\x03 \x01(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\nremoteUser\"\xef\x01\n\x14\x41\x63\x63\x65ptInviteResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12:\n\x07user_id\x18\x03 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x06userId\x12\x14\n\x05\x65mail\x18\x04 \x01(\tR\x05\x65mail\x12!\n\x0c\x64isplay_name\x18\x05 \x01(\tR\x0b\x64isplayName\"\x94\x01\n\x16GetAcceptedUserRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12G\n\x0eremote_user_id\x18\x02 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x0cremoteUserId\"\xbf\x01\n\x17GetAcceptedUserResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12@\n\x0bremote_user\x18\x03 \x01(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\nremoteUser\"e\n\x18\x46indAcceptedUsersRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x16\n\x06\x66ilter\x18\x02 \x01(\tR\x06\x66ilter\"\xc7\x01\n\x19\x46indAcceptedUsersResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0e\x61\x63\x63\x65pted_users\x18\x03 \x03(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\racceptedUsers\"\x97\x01\n\x19\x44\x65leteAcceptedUserRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12G\n\x0eremote_user_id\x18\x02 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x0cremoteUserId\"\x80\x01\n\x1a\x44\x65leteAcceptedUserResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque2\xc6\x06\n\tInviteAPI\x12~\n\x13GenerateInviteToken\x12\x32.cs3.ocm.invite.v1beta1.GenerateInviteTokenRequest\x1a\x33.cs3.ocm.invite.v1beta1.GenerateInviteTokenResponse\x12u\n\x10ListInviteTokens\x12/.cs3.ocm.invite.v1beta1.ListInviteTokensRequest\x1a\x30.cs3.ocm.invite.v1beta1.ListInviteTokensResponse\x12l\n\rForwardInvite\x12,.cs3.ocm.invite.v1beta1.ForwardInviteRequest\x1a-.cs3.ocm.invite.v1beta1.ForwardInviteResponse\x12i\n\x0c\x41\x63\x63\x65ptInvite\x12+.cs3.ocm.invite.v1beta1.AcceptInviteRequest\x1a,.cs3.ocm.invite.v1beta1.AcceptInviteResponse\x12r\n\x0fGetAcceptedUser\x12..cs3.ocm.invite.v1beta1.GetAcceptedUserRequest\x1a/.cs3.ocm.invite.v1beta1.GetAcceptedUserResponse\x12x\n\x11\x46indAcceptedUsers\x12\x30.cs3.ocm.invite.v1beta1.FindAcceptedUsersRequest\x1a\x31.cs3.ocm.invite.v1beta1.FindAcceptedUsersResponse\x12{\n\x12\x44\x65leteAcceptedUser\x12\x31.cs3.ocm.invite.v1beta1.DeleteAcceptedUserRequest\x1a\x32.cs3.ocm.invite.v1beta1.DeleteAcceptedUserResponseB\xea\x01\n\x1a\x63om.cs3.ocm.invite.v1beta1B\x0eInviteApiProtoP\x01ZAgithub.com/cs3org/go-cs3apis/cs3/ocm/invite/v1beta1;invitev1beta1\xa2\x02\x03\x43OI\xaa\x02\x16\x43s3.Ocm.Invite.V1beta1\xca\x02\x16\x43s3\\Ocm\\Invite\\V1beta1\xe2\x02\"Cs3\\Ocm\\Invite\\V1beta1\\GPBMetadata\xea\x02\x19\x43s3::Ocm::Invite::V1beta1b\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\'cs3/ocm/invite/v1beta1/invite_api.proto\x12\x16\x63s3.ocm.invite.v1beta1\x1a)cs3/identity/user/v1beta1/resources.proto\x1a/cs3/ocm/incoming/v1beta1/ocm_incoming_api.proto\x1a&cs3/ocm/invite/v1beta1/resources.proto\x1a(cs3/ocm/provider/v1beta1/resources.proto\x1a\x1c\x63s3/rpc/v1beta1/status.proto\x1a\x1d\x63s3/types/v1beta1/types.proto\"q\n\x1aGenerateInviteTokenRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12 \n\x0b\x64\x65scription\x18\x02 \x01(\tR\x0b\x64\x65scription\"\xc9\x01\n\x1bGenerateInviteTokenResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x03 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\"\x19\n\x17ListInviteTokensRequest\"\x95\x01\n\x18ListInviteTokensResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12H\n\rinvite_tokens\x18\x02 \x03(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0cinviteTokens\"\xef\x01\n\x14\x46orwardInviteRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x02 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\x12\\\n\x16origin_system_provider\x18\x03 \x01(\x0b\x32&.cs3.ocm.provider.v1beta1.ProviderInfoR\x14originSystemProvider\"\xf0\x01\n\x15\x46orwardInviteResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12:\n\x07user_id\x18\x03 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x06userId\x12\x14\n\x05\x65mail\x18\x04 \x01(\tR\x05\x65mail\x12!\n\x0c\x64isplay_name\x18\x05 \x01(\tR\x0b\x64isplayName\"\xd2\x01\n\x13\x41\x63\x63\x65ptInviteRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0cinvite_token\x18\x02 \x01(\x0b\x32#.cs3.ocm.invite.v1beta1.InviteTokenR\x0binviteToken\x12@\n\x0bremote_user\x18\x03 \x01(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\nremoteUser\"\xef\x01\n\x14\x41\x63\x63\x65ptInviteResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12:\n\x07user_id\x18\x03 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x06userId\x12\x14\n\x05\x65mail\x18\x04 \x01(\tR\x05\x65mail\x12!\n\x0c\x64isplay_name\x18\x05 \x01(\tR\x0b\x64isplayName\"\x94\x01\n\x16GetAcceptedUserRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12G\n\x0eremote_user_id\x18\x02 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x0cremoteUserId\"\xbf\x01\n\x17GetAcceptedUserResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12@\n\x0bremote_user\x18\x03 \x01(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\nremoteUser\"e\n\x18\x46indAcceptedUsersRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x16\n\x06\x66ilter\x18\x02 \x01(\tR\x06\x66ilter\"\xc7\x01\n\x19\x46indAcceptedUsersResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12\x46\n\x0e\x61\x63\x63\x65pted_users\x18\x03 \x03(\x0b\x32\x1f.cs3.identity.user.v1beta1.UserR\racceptedUsers\"\xd1\x02\n\x19\x44\x65leteAcceptedUserRequest\x12\x31\n\x06opaque\x18\x01 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque\x12G\n\x0eremote_user_id\x18\x02 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x0cremoteUserId\x12W\n\x11notification_type\x18\x03 \x01(\x0e\x32*.cs3.ocm.incoming.v1beta1.NotificationTypeR\x10notificationType\x12\x18\n\x07message\x18\x04 \x01(\tR\x07message\x12\x45\n\rlocal_user_id\x18\x05 \x01(\x0b\x32!.cs3.identity.user.v1beta1.UserIdR\x0blocalUserId\"\x80\x01\n\x1a\x44\x65leteAcceptedUserResponse\x12/\n\x06status\x18\x01 \x01(\x0b\x32\x17.cs3.rpc.v1beta1.StatusR\x06status\x12\x31\n\x06opaque\x18\x02 \x01(\x0b\x32\x19.cs3.types.v1beta1.OpaqueR\x06opaque2\xc6\x06\n\tInviteAPI\x12~\n\x13GenerateInviteToken\x12\x32.cs3.ocm.invite.v1beta1.GenerateInviteTokenRequest\x1a\x33.cs3.ocm.invite.v1beta1.GenerateInviteTokenResponse\x12u\n\x10ListInviteTokens\x12/.cs3.ocm.invite.v1beta1.ListInviteTokensRequest\x1a\x30.cs3.ocm.invite.v1beta1.ListInviteTokensResponse\x12l\n\rForwardInvite\x12,.cs3.ocm.invite.v1beta1.ForwardInviteRequest\x1a-.cs3.ocm.invite.v1beta1.ForwardInviteResponse\x12i\n\x0c\x41\x63\x63\x65ptInvite\x12+.cs3.ocm.invite.v1beta1.AcceptInviteRequest\x1a,.cs3.ocm.invite.v1beta1.AcceptInviteResponse\x12r\n\x0fGetAcceptedUser\x12..cs3.ocm.invite.v1beta1.GetAcceptedUserRequest\x1a/.cs3.ocm.invite.v1beta1.GetAcceptedUserResponse\x12x\n\x11\x46indAcceptedUsers\x12\x30.cs3.ocm.invite.v1beta1.FindAcceptedUsersRequest\x1a\x31.cs3.ocm.invite.v1beta1.FindAcceptedUsersResponse\x12{\n\x12\x44\x65leteAcceptedUser\x12\x31.cs3.ocm.invite.v1beta1.DeleteAcceptedUserRequest\x1a\x32.cs3.ocm.invite.v1beta1.DeleteAcceptedUserResponseB\xea\x01\n\x1a\x63om.cs3.ocm.invite.v1beta1B\x0eInviteApiProtoP\x01ZAgithub.com/cs3org/go-cs3apis/cs3/ocm/invite/v1beta1;invitev1beta1\xa2\x02\x03\x43OI\xaa\x02\x16\x43s3.Ocm.Invite.V1beta1\xca\x02\x16\x43s3\\Ocm\\Invite\\V1beta1\xe2\x02\"Cs3\\Ocm\\Invite\\V1beta1\\GPBMetadata\xea\x02\x19\x43s3::Ocm::Invite::V1beta1b\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -27,34 +28,34 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'cs3.ocm.invite.v1beta1.invi
 if _descriptor._USE_C_DESCRIPTORS == False:
   _globals['DESCRIPTOR']._options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\032com.cs3.ocm.invite.v1beta1B\016InviteApiProtoP\001ZAgithub.com/cs3org/go-cs3apis/cs3/ocm/invite/v1beta1;invitev1beta1\242\002\003COI\252\002\026Cs3.Ocm.Invite.V1beta1\312\002\026Cs3\\Ocm\\Invite\\V1beta1\342\002\"Cs3\\Ocm\\Invite\\V1beta1\\GPBMetadata\352\002\031Cs3::Ocm::Invite::V1beta1'
-  _globals['_GENERATEINVITETOKENREQUEST']._serialized_start=253
-  _globals['_GENERATEINVITETOKENREQUEST']._serialized_end=366
-  _globals['_GENERATEINVITETOKENRESPONSE']._serialized_start=369
-  _globals['_GENERATEINVITETOKENRESPONSE']._serialized_end=570
-  _globals['_LISTINVITETOKENSREQUEST']._serialized_start=572
-  _globals['_LISTINVITETOKENSREQUEST']._serialized_end=597
-  _globals['_LISTINVITETOKENSRESPONSE']._serialized_start=600
-  _globals['_LISTINVITETOKENSRESPONSE']._serialized_end=749
-  _globals['_FORWARDINVITEREQUEST']._serialized_start=752
-  _globals['_FORWARDINVITEREQUEST']._serialized_end=991
-  _globals['_FORWARDINVITERESPONSE']._serialized_start=994
-  _globals['_FORWARDINVITERESPONSE']._serialized_end=1234
-  _globals['_ACCEPTINVITEREQUEST']._serialized_start=1237
-  _globals['_ACCEPTINVITEREQUEST']._serialized_end=1447
-  _globals['_ACCEPTINVITERESPONSE']._serialized_start=1450
-  _globals['_ACCEPTINVITERESPONSE']._serialized_end=1689
-  _globals['_GETACCEPTEDUSERREQUEST']._serialized_start=1692
-  _globals['_GETACCEPTEDUSERREQUEST']._serialized_end=1840
-  _globals['_GETACCEPTEDUSERRESPONSE']._serialized_start=1843
-  _globals['_GETACCEPTEDUSERRESPONSE']._serialized_end=2034
-  _globals['_FINDACCEPTEDUSERSREQUEST']._serialized_start=2036
-  _globals['_FINDACCEPTEDUSERSREQUEST']._serialized_end=2137
-  _globals['_FINDACCEPTEDUSERSRESPONSE']._serialized_start=2140
-  _globals['_FINDACCEPTEDUSERSRESPONSE']._serialized_end=2339
-  _globals['_DELETEACCEPTEDUSERREQUEST']._serialized_start=2342
-  _globals['_DELETEACCEPTEDUSERREQUEST']._serialized_end=2493
-  _globals['_DELETEACCEPTEDUSERRESPONSE']._serialized_start=2496
-  _globals['_DELETEACCEPTEDUSERRESPONSE']._serialized_end=2624
-  _globals['_INVITEAPI']._serialized_start=2627
-  _globals['_INVITEAPI']._serialized_end=3465
+  _globals['_GENERATEINVITETOKENREQUEST']._serialized_start=302
+  _globals['_GENERATEINVITETOKENREQUEST']._serialized_end=415
+  _globals['_GENERATEINVITETOKENRESPONSE']._serialized_start=418
+  _globals['_GENERATEINVITETOKENRESPONSE']._serialized_end=619
+  _globals['_LISTINVITETOKENSREQUEST']._serialized_start=621
+  _globals['_LISTINVITETOKENSREQUEST']._serialized_end=646
+  _globals['_LISTINVITETOKENSRESPONSE']._serialized_start=649
+  _globals['_LISTINVITETOKENSRESPONSE']._serialized_end=798
+  _globals['_FORWARDINVITEREQUEST']._serialized_start=801
+  _globals['_FORWARDINVITEREQUEST']._serialized_end=1040
+  _globals['_FORWARDINVITERESPONSE']._serialized_start=1043
+  _globals['_FORWARDINVITERESPONSE']._serialized_end=1283
+  _globals['_ACCEPTINVITEREQUEST']._serialized_start=1286
+  _globals['_ACCEPTINVITEREQUEST']._serialized_end=1496
+  _globals['_ACCEPTINVITERESPONSE']._serialized_start=1499
+  _globals['_ACCEPTINVITERESPONSE']._serialized_end=1738
+  _globals['_GETACCEPTEDUSERREQUEST']._serialized_start=1741
+  _globals['_GETACCEPTEDUSERREQUEST']._serialized_end=1889
+  _globals['_GETACCEPTEDUSERRESPONSE']._serialized_start=1892
+  _globals['_GETACCEPTEDUSERRESPONSE']._serialized_end=2083
+  _globals['_FINDACCEPTEDUSERSREQUEST']._serialized_start=2085
+  _globals['_FINDACCEPTEDUSERSREQUEST']._serialized_end=2186
+  _globals['_FINDACCEPTEDUSERSRESPONSE']._serialized_start=2189
+  _globals['_FINDACCEPTEDUSERSRESPONSE']._serialized_end=2388
+  _globals['_DELETEACCEPTEDUSERREQUEST']._serialized_start=2391
+  _globals['_DELETEACCEPTEDUSERREQUEST']._serialized_end=2728
+  _globals['_DELETEACCEPTEDUSERRESPONSE']._serialized_start=2731
+  _globals['_DELETEACCEPTEDUSERRESPONSE']._serialized_end=2859
+  _globals['_INVITEAPI']._serialized_start=2862
+  _globals['_INVITEAPI']._serialized_end=3700
 # @@protoc_insertion_point(module_scope)

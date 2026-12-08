@@ -113,7 +113,7 @@ class OcmAPIServicer(object):
         (owner, shared_resource, grantee).
         New shares MUST be created in the state SHARE_STATE_PENDING, and MUST be sent
         to the remote system using the `/ocm/shares` OCM API, see:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1shares/post
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1shares/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -123,7 +123,7 @@ class OcmAPIServicer(object):
         """Removes an OCM share.
         MUST return CODE_NOT_FOUND if the share reference does not exist.
         This action MUST be notified to the remote system using the `/ocm/notifications` OCM API at:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -158,7 +158,7 @@ class OcmAPIServicer(object):
         """Updates a share.
         MUST return CODE_NOT_FOUND if the share reference does not exist.
         This action MUST be notified to the remote system using the `/ocm/notifications` OCM API at:
-        https://cs3org.github.io/OCM-API/docs.html?branch=v1.2.0&repo=OCM-API&user=cs3org#/paths/~1notifications/post
+        https://cs3org.github.io/OCM-API/docs.html?branch=v1.5.1&repo=OCM-API&user=cs3org#/paths/~1notifications/post
         """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
